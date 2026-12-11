@@ -19,26 +19,42 @@ type Tab = typeof tabs[number]['id']
 
 function App() {
   const route = new URLSearchParams(window.location.search)
-  const initial = trips.find((trip) => trip.id === route.get('trip')) ?? trips[0]
-  const [active, setActive] = useState<Trip | null>(initial)
-  const presetDay = Number(route.get('day'))
+  const active = trips.find((trip) => trip.id === route.get('trip'))
+  const home = asset('')
+
+  useEffect(() => {
+    const title = active ? `${active.name}${active.duration}` : '所有旅程'
+    document.title = `${title} · Caspar Travel`
+  }, [active])
+
   return <>
     <header className="masthead">
       <div className="site-width header-inner">
-        <button className="wordmark" onClick={() => setActive(null)}><span className="brand-block" aria-hidden="true">C</span>Caspar Travel</button>
-        <button className="header-link" onClick={() => setActive(null)}>所有旅程</button>
+        <a className="wordmark" href={home} aria-current={active ? undefined : 'page'}><span className="brand-block" aria-hidden="true">C</span>Caspar Travel</a>
+        {active && <a className="header-link" href={home}>所有旅程</a>}
       </div>
     </header>
-    {active ? <TripPage key={active.id} trip={active} firstDay={active.id === initial.id ? presetDay : 0} /> : <main className="site-width directory">
+    {active ? <TripPage trip={active} firstDay={Number(route.get('day'))} /> : <main className="site-width directory">
       <h1>所有旅程</h1>
-      <div className="trip-grid">{trips.map((trip) => <button key={trip.id} className="trip-tile" onClick={() => {
-        window.history.replaceState({}, '', window.location.pathname)
-        setActive(trip)
-      }}>
-        <img src={asset(trip.hero)} alt={trip.name} />
-        <span><strong>{trip.name}</strong><small>{trip.dates} · {trip.duration}</small></span>
-      </button>)}</div>
+      {trips.length ? <ul className="trip-grid">{trips.map((trip) => <li key={trip.id}>
+        <a className="trip-tile" href={`${home}?${new URLSearchParams({ trip: trip.id })}`} aria-label={`查看${trip.name}行程`}>
+          <img src={asset(trip.hero)} alt={trip.heroAlt ?? ''} />
+          <div className="trip-tile-content">
+            <p className="trip-tile-dates">{trip.dates} <span>{trip.duration}</span></p>
+            <h2>{trip.name}</h2>
+            <p>{trip.summary}</p>
+            <span className="trip-tile-action">查看行程</span>
+          </div>
+        </a>
+      </li>)}</ul> : <p>目前還沒有旅程。</p>}
     </main>}
+    <footer className={active ? 'site-width footer trip-footer' : 'site-width footer'}>
+      <span>Caspar Travel</span>
+      <div className="photo-credits">
+        {(active ? [active] : trips).map((trip) => trip.heroCredit &&
+          <a key={trip.id} href={trip.heroCredit.url} target="_blank" rel="noreferrer">{trip.heroCredit.label}</a>)}
+      </div>
+    </footer>
   </>
 }
 
@@ -77,10 +93,10 @@ function TripPage({ trip, firstDay }: { trip: Trip; firstDay: number }) {
     }
   }
 
-  return <>
+  return (
     <main className="site-width">
       <section className="hero" aria-labelledby="trip-title">
-        <img className="hero-image" src={asset(trip.hero)} alt="黃浦江與浦東天際線" fetchPriority="high" />
+        <img className="hero-image" src={asset(trip.hero)} alt={trip.heroAlt ?? ''} fetchPriority="high" />
         <div className="hero-content">
           <p className="hero-kicker">{trip.englishName}</p>
           <h1 id="trip-title">{trip.name}<span>{trip.duration}</span></h1>
@@ -144,11 +160,7 @@ function TripPage({ trip, firstDay }: { trip: Trip; firstDay: number }) {
 
       {tab === 'budget' && <Budget tripId={trip.id} />}
     </main>
-    <footer className="site-width footer">
-      <span>Caspar Travel</span>
-      <a href="https://commons.wikimedia.org/wiki/File:Pudong_Shanghai_November_2017_HDR_panorama.jpg" target="_blank" rel="noreferrer">外灘照片 King of Hearts · CC BY-SA 4.0</a>
-    </footer>
-  </>
+  )
 }
 
 createRoot(document.getElementById('root')!).render(<App />)

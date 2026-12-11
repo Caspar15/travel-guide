@@ -9,6 +9,11 @@
     "duration": "六天五夜",
     "summary": "從外灘夜景、武康路老洋房，到朱家角水鄉與上海千古情。",
     "hero": "photos/shanghai.jpg",
+    "heroAlt": "黃浦江與浦東天際線",
+    "heroCredit": {
+      "label": "浦東天際線照片 King of Hearts · CC BY-SA 4.0",
+      "url": "https://commons.wikimedia.org/wiki/File:Pudong_Shanghai_November_2017_HDR_panorama.jpg"
+    },
     "days": [
       {
         "date": "01/19", "weekday": "二", "short": "外灘夜景", "title": "初見上海",

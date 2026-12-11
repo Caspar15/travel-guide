@@ -15,7 +15,9 @@ npm run dev
 
 ## 旅程資料
 
-新增旅程時，依照 `src/trips.json` 中的結構新增一筆。照片放在 `public/photos/`，座標使用 WGS84，尚未確認的資訊以 `notice` 顯示。勾選狀態和人民幣記帳記錄保留在各自的瀏覽器，不會同步。
+首頁會列出 `src/trips.json` 中的旅程。新增一筆旅程時，為它指定唯一的 `id`，例如 `shanghai-2027`。連結 `?trip=shanghai-2027` 會開啟上海行程，加入 `&day=2` 會直接開啟第二天。保留既有的 `id`，已分享的連結就能繼續使用。
+
+照片放在 `public/photos/`，座標使用 WGS84，尚未確認的資訊以 `notice` 顯示。勾選狀態和人民幣記帳記錄保留在各自的瀏覽器，不會同步。
 
 ## GitHub Pages
 

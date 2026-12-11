@@ -34,6 +34,8 @@ export interface Trip {
   duration: string
   summary: string
   hero: string
+  heroAlt?: string
+  heroCredit?: { label: string; url: string }
   days: Day[]
   checklist: { id: string; label: string }[]
 }
