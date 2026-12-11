@@ -19,7 +19,13 @@
         "date": "01/19", "weekday": "二", "short": "外灘夜景", "title": "初見上海",
         "description": "抵達後沿南京東路慢慢逛，傍晚走到外灘看浦東亮燈。",
         "transport": "南京東路至外灘以步行為主。",
-        "recommendation": "南京東路可逛百貨，晚餐可在步行街附近安排生煎或上海本幫菜。",
+        "recommendation": "想逛南京東路的百貨時，留一些時間步行到外灘看夜景。",
+        "meals": [
+          {"id":"d1-dinner","label":"晚餐","area":"外灘・南京東路","nearStopId":"bund","note":"看完外灘夜景後，可沿南京東路回程找晚餐。","ideas":[
+            {"name":"生煎包","photo":{"path":"photos/food/shengjian.jpg","author":"INABA Tomoaki","source":"https://commons.wikimedia.org/wiki/File:ShengJianBaoShanghaiChina.jpg","license":"CC BY-SA 2.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/2.0/"}},
+            {"name":"上海本幫菜"},{"name":"小餛飩"}
+          ]}
+        ],
         "stops": [
           {"id":"nanjing-east","name":"南京東路步行街","time":"下午","category":"購物","description":"逛南京東路與周邊百貨，依抵達時間調整停留。","point":[31.238484,121.477864]},
           {"id":"peace-hotel","name":"和平飯店","time":"傍晚","category":"街景","description":"從南京東路走到外灘，沿途看和平飯店的歷史建築外觀。","point":[31.2396,121.4901]},
@@ -30,7 +36,13 @@
         "date": "01/20", "weekday": "三", "short": "陸家嘴・豫園", "title": "一江兩岸",
         "description": "上午看陸家嘴天際線，午後跨江逛豫園、城隍廟，晚上留給燈會。",
         "transport": "陸家嘴至豫園可搭地鐵 14 號線，豫園區域以步行為主。",
-        "recommendation": "中午可在正大廣場用餐，傍晚到豫園商城找小籠包、糕點與傳統小吃。",
+        "meals": [
+          {"id":"d2-lunch","label":"午餐","area":"正大廣場・陸家嘴","nearStopId":"super-brand","note":"上午逛完東方明珠後在陸家嘴用餐，吃完再搭地鐵跨江。","ideas":[{"name":"上海本幫菜"},{"name":"家常麵館"},{"name":"商場簡餐"}]},
+          {"id":"d2-dinner","label":"晚餐","area":"豫園商城・城隍廟","nearStopId":"city-god","note":"下午逛完豫園，在商城一帶吃晚餐，再步行看燈會。","ideas":[
+            {"name":"小籠包","photo":{"path":"photos/food/xiaolongbao.jpg","author":"Robigasp","source":"https://commons.wikimedia.org/wiki/File:Xiaolongbao_Shanghai.jpg","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0/"}},
+            {"name":"上海糕點"},{"name":"湯麵或小餛飩"}
+          ]}
+        ],
         "stops": [
           {"id":"pearl","name":"陸家嘴・東方明珠","time":"上午","category":"地標","description":"從陸家嘴步道看東方明珠。想登塔可另查當天開放時間與票種。","query":"東方明珠廣播電視塔","point":[31.241702,121.495269],"notice":"登塔門票、開放時間待確認。"},
           {"id":"super-brand","name":"正大廣場","time":"中午","category":"用餐","description":"在陸家嘴用餐或休息，再搭地鐵跨江。","point":[31.2386,121.4945]},
@@ -43,7 +55,14 @@
         "date": "01/21", "weekday": "四", "short": "武康路・新天地", "title": "老洋房與街區",
         "description": "上午散步看老洋房，下午逛淮海中路，晚上在新天地用餐。",
         "transport": "武康大樓、武康路與安福路可步行串聯。前往淮海中路可依體力搭車。",
-        "recommendation": "安福路可安排咖啡或午餐，環貿 iapm 適合逛街，新天地留給晚餐。",
+        "recommendation": "下午可把主要的逛街時間留給環貿 iapm。",
+        "meals": [
+          {"id":"d3-lunch","label":"午餐","area":"安福路","nearStopId":"anfu","note":"武康路散步走到安福路就在附近用餐，吃完再往淮海中路。","ideas":[
+            {"name":"蔥油拌麵","photo":{"path":"photos/food/scallion-noodles.jpg","author":"Suginami","source":"https://commons.wikimedia.org/wiki/File:%E8%91%B1%E8%8A%B1%E8%91%B1%E6%B2%B9%E6%8B%8C%E9%9D%A2.jpg","license":"CC0 1.0","licenseUrl":"https://creativecommons.org/publicdomain/zero/1.0/"}},
+            {"name":"咖啡與早午餐"},{"name":"街區簡餐"}
+          ]},
+          {"id":"d3-dinner","label":"晚餐","area":"新天地","nearStopId":"xintiandi","note":"把晚餐留在最後一站的新天地，逛完石庫門街區就近用餐。","ideas":[{"name":"上海本幫菜"},{"name":"江浙菜"},{"name":"輕食簡餐"}]}
+        ],
         "stops": [
           {"id":"wukang-building","name":"武康大樓","time":"上午","category":"建築","description":"從路口觀賞經典轉角外觀，拍照時留意交通。","point":[31.206298,121.433655],"image":"photos/wukang.jpg","imageCredit":"Supanut Arunoprayote · CC BY 4.0","imageSource":"https://commons.wikimedia.org/wiki/File:Wukang_Mansion_20251128.jpg"},
           {"id":"wukang-road","name":"武康路","time":"上午","category":"散步","description":"沿老洋房街區步行，視體力安排停留。","point":[31.211121,121.436008]},
@@ -56,7 +75,11 @@
         "date": "01/22", "weekday": "五", "short": "朱家角・Outlet", "title": "水鄉與購物",
         "description": "先到朱家角古鎮逛水鄉，回市區前停青浦百聯奧特萊斯。",
         "transport": "可從虹橋火車站轉地鐵 17 號線。Outlet 與地鐵站間的接駁可用高德查詢。",
-        "recommendation": "午餐留在古鎮，購物時間集中在下午，回程依提袋與體力決定是否叫車。",
+        "recommendation": "購物時間集中在下午，回程依提袋與體力決定是否叫車。",
+        "meals": [
+          {"id":"d4-lunch","label":"午餐","area":"朱家角古鎮","nearStopId":"zhujiajiao","note":"留在古鎮用餐，吃完再往青浦 Outlet。","ideas":[{"name":"古鎮家常菜"},{"name":"粽子與老街小吃"},{"name":"河鮮"}]},
+          {"id":"d4-dinner","label":"晚餐・彈性","area":"青浦百聯奧特萊斯","nearStopId":"outlet","note":"如果逛到晚餐時間，可在 Outlet 一帶用餐再返回市區。","ideas":[{"name":"商場簡餐"},{"name":"麵飯快餐"}]}
+        ],
         "stops": [
           {"id":"zhujiajiao","name":"朱家角古鎮","time":"上午","category":"古鎮","description":"走水巷與橋邊老街，在古鎮用午餐。遊船或收費場館可依天氣選擇。","point":[31.116264,121.04599],"notice":"特定場館與遊船費用待確認。","image":"photos/zhujiajiao.jpg","imageCredit":"Hugi Asgeirsson · CC BY-SA 4.0","imageSource":"https://commons.wikimedia.org/wiki/File:Canal_in_Zhujiajiao,_Qingpu,_Shanghai,_China.jpg"},
           {"id":"outlet","name":"青浦百聯奧特萊斯","time":"下午","category":"購物","description":"回程到青浦 Outlet 逛品牌；逛完再回上海市區。","point":[31.158879,121.224252],"notice":"當日營業及品牌活動待確認。"}
@@ -66,7 +89,11 @@
         "date": "01/23", "weekday": "六", "short": "上海千古情", "title": "上海千古情",
         "description": "把下午留給世博園區的上海千古情。想玩久一點，早上的七浦路可取消。",
         "transport": "從七浦路前往世博園區，可依當天狀況查地鐵或直接叫車。",
-        "recommendation": "午晚餐可視園區停留時間安排。若要換裝，預留排隊與拍照時間。",
+        "recommendation": "若要換裝，預留排隊與拍照時間。",
+        "meals": [
+          {"id":"d5-lunch","label":"午餐","area":"上海千古情・世博大道","nearStopId":"show-park","note":"到世博園區後就近吃午餐，預留入園、換裝和排隊時間。","ideas":[{"name":"園區簡餐"},{"name":"世博大道附近家常菜"}]},
+          {"id":"d5-dinner","label":"晚餐・彈性","area":"上海千古情・世博大道","nearStopId":"main-show","note":"依主秀散場時間安排，園區或周邊仍營業時可就近用餐。","ideas":[{"name":"園區餐飲"},{"name":"世博園區附近麵飯"}]}
+        ],
         "stops": [
           {"id":"qipu","name":"七浦路服裝市場","time":"上午","category":"彈性購物","description":"可逛平價服飾。想早點入園就直接跳過。","point":[31.247204,121.477025]},
           {"id":"show-park","name":"上海千古情・入園換裝","time":"中午至下午","category":"體驗","description":"世博大道 1750 號。入園後先確認換裝、園內活動與主秀動線。","query":"上海千古情景區","point":[31.188469,121.479673],"notice":"開園時間、換裝方案與加購費用待確認。","source":"https://www.songcn.com/park/2"},

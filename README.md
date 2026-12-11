@@ -19,6 +19,8 @@ npm run dev
 
 照片放在 `public/photos/`，座標使用 WGS84，尚未確認的資訊以 `notice` 顯示。勾選狀態和人民幣記帳記錄保留在各自的瀏覽器，不會同步。
 
+行程的 `meals` 可列出用餐區域、附近景點的 `nearStopId` 與料理候選。餐點 `id` 在同一旅程中須保持唯一，個人紀錄依此識別。分享網址加上 `&view=food` 會直接開啟美食分頁。個人餐點、心得與自選照片儲存在該裝置的瀏覽器。
+
 ## GitHub Pages
 
 專案使用 `/travel-guide/` 子路徑。公開前先確認適合公開的行程內容，再於 GitHub 專案的 Settings → Pages 選擇 GitHub Actions。網頁透過 `.github/workflows/pages.yml` 建置與部署。

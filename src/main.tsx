@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Budget } from './Budget'
+import { FoodPlan, MealSummary } from './FoodPlan'
+import { useMealJournal } from './mealJournal'
 import { NavigationLinks, RouteMap } from './RouteMap'
 import { toggle, useStored } from './storage'
 import { asset, type Trip } from './types'
@@ -11,6 +13,7 @@ import './styles.css'
 const trips = itineraries as Trip[]
 const tabs = [
   { id: 'itinerary', label: '每日行程' },
+  { id: 'food', label: '美食' },
   { id: 'map', label: '地圖' },
   { id: 'checklist', label: '行前準備' },
   { id: 'budget', label: '記帳' },
@@ -34,7 +37,7 @@ function App() {
         {active && <a className="header-link" href={home}>所有旅程</a>}
       </div>
     </header>
-    {active ? <TripPage trip={active} firstDay={Number(route.get('day'))} /> : <main className="site-width directory">
+    {active ? <TripPage trip={active} firstDay={Number(route.get('day'))} showFoodFirst={route.get('view') === 'food'} /> : <main className="site-width directory">
       <h1>所有旅程</h1>
       {trips.length ? <ul className="trip-grid">{trips.map((trip) => <li key={trip.id}>
         <a className="trip-tile" href={`${home}?${new URLSearchParams({ trip: trip.id })}`} aria-label={`查看${trip.name}行程`}>
@@ -58,15 +61,16 @@ function App() {
   </>
 }
 
-function TripPage({ trip, firstDay }: { trip: Trip; firstDay: number }) {
+function TripPage({ trip, firstDay, showFoodFirst }: { trip: Trip; firstDay: number; showFoodFirst: boolean }) {
   const safeDay = Number.isInteger(firstDay) && firstDay >= 1 && firstDay <= trip.days.length ? firstDay - 1 : 0
   const [dayIndex, setDayIndex] = useState(safeDay)
-  const [tab, setTab] = useState<Tab>('itinerary')
+  const [tab, setTab] = useState<Tab>(showFoodFirst ? 'food' : 'itinerary')
   const [completed, setCompleted] = useStored<string[]>(`travel:${trip.id}:completed`, [])
   const [checklist, setChecklist] = useStored<string[]>(`travel:${trip.id}:checklist`, [])
   const [message, setMessage] = useState('')
   const [copyText, setCopyText] = useState('')
   const [offline, setOffline] = useState(false)
+  const journal = useMealJournal(trip.id)
   const day = trip.days[dayIndex]
   const done = day.stops.filter((stop) => completed.includes(stop.id)).length
 
@@ -79,17 +83,30 @@ function TripPage({ trip, firstDay }: { trip: Trip; firstDay: number }) {
 
   async function share() {
     const url = new URL(window.location.href)
-    url.search = new URLSearchParams({ trip: trip.id, day: String(dayIndex + 1) }).toString()
-    const itinerary = [`${trip.name} ${day.date}（${day.weekday}）`, ...day.stops.map((stop) => `${stop.time}｜${stop.name}`)].join('\n')
+    const params = new URLSearchParams({ trip: trip.id, day: String(dayIndex + 1) })
+    if (tab === 'food') params.set('view', 'food')
+    url.search = params.toString()
+    const meals = (day.meals ?? []).map((meal) => `${meal.label}｜${meal.area}`)
+    const stops = day.stops.map((stop) => `${stop.time}｜${stop.name}`)
+    const itinerary = [`${trip.name} ${day.date}（${day.weekday}）`, ...(tab === 'food' ? meals : [...stops, ...meals])].join('\n')
     try {
       if (navigator.share) await navigator.share({ title: `${trip.name} · ${day.title}`, text: itinerary, url: url.href })
       else {
         await navigator.clipboard.writeText(`${itinerary}\n${url.href}`)
-        setMessage('本日行程與連結已複製。')
+        setMessage(tab === 'food' ? '本日美食與連結已複製。' : '本日行程與連結已複製。')
       }
     } catch (error) {
       if (error instanceof DOMException && error.name === 'AbortError') return
       setCopyText(`${itinerary}\n${url.href}`)
+    }
+  }
+
+  function selectTab(next: Tab) {
+    setTab(next)
+    setMessage('')
+    setCopyText('')
+    if (window.matchMedia('(max-width: 540px)').matches) {
+      requestAnimationFrame(() => document.getElementById('trip-panel')?.scrollIntoView())
     }
   }
 
@@ -105,12 +122,12 @@ function TripPage({ trip, firstDay }: { trip: Trip; firstDay: number }) {
         </div>
       </section>
       <nav className="page-tabs" aria-label="旅程功能">
-        {tabs.map(({ id, label }) => <button key={id} type="button" aria-current={tab === id ? 'page' : undefined} onClick={() => { setTab(id); setMessage(''); setCopyText(''); if (window.matchMedia('(max-width: 540px)').matches) requestAnimationFrame(() => document.getElementById('trip-panel')?.scrollIntoView()) }}>{label}</button>)}
+        {tabs.map(({ id, label }) => <button key={id} type="button" aria-current={tab === id ? 'page' : undefined} onClick={() => selectTab(id)}>{label}</button>)}
       </nav>
 
-      {(tab === 'itinerary' || tab === 'map') && <section className="daily" id="trip-panel">
+      {(tab === 'itinerary' || tab === 'food' || tab === 'map') && <section className="daily" id="trip-panel">
         <div className="section-title">
-          <h2>行程總覽</h2>
+          <h2>{tab === 'food' ? '沿路找美食' : '行程總覽'}</h2>
           <button className="secondary" onClick={share}>分享本日</button>
         </div>
         <div className="day-nav" aria-label="選擇日期">
@@ -119,14 +136,15 @@ function TripPage({ trip, firstDay }: { trip: Trip; firstDay: number }) {
           </button>)}
         </div>
         {message && <p role="status">{message}</p>}
-        {copyText && <label className="share-fallback">複製本日行程<textarea value={copyText} readOnly rows={5} onFocus={(event) => event.currentTarget.select()} /></label>}
-        <div className={tab === 'itinerary' ? 'day-columns' : 'day-columns map-view'}>
+        {copyText && <label className="share-fallback">{tab === 'food' ? '複製本日美食' : '複製本日行程'}<textarea value={copyText} readOnly rows={5} onFocus={(event) => event.currentTarget.select()} /></label>}
+        {tab === 'food' ? <FoodPlan day={day} trip={trip} journal={journal} /> : <div className={tab === 'itinerary' ? 'day-columns' : 'day-columns map-view'}>
           {tab === 'itinerary' && <div>
             <article className="timeline-card">
               <header className="timeline-header">
                 <div><p className="day-date">{day.date} 週{day.weekday}</p><h3>{day.title}</h3><p>{day.description}</p></div>
                 <output aria-label="本日完成進度">{done} / {day.stops.length} 完成</output>
               </header>
+              {!!day.meals?.length && <MealSummary meals={day.meals} entries={journal.entries} showFood={() => selectTab('food')} />}
               <ol className="timeline">
                 {day.stops.map((stop, index) => <li key={stop.id}>
                   <div className="timeline-number">{index + 1}</div>
@@ -144,10 +162,10 @@ function TripPage({ trip, firstDay }: { trip: Trip; firstDay: number }) {
                 </li>)}
               </ol>
             </article>
-            {day.recommendation && <aside className="recommendation"><h3>吃喝與購物</h3><p>{day.recommendation}</p></aside>}
+            {day.recommendation && <aside className="recommendation"><h3>行程提醒</h3><p>{day.recommendation}</p></aside>}
           </div>}
           <RouteMap key={day.date} day={day} trip={trip} />
-        </div>
+        </div>}
       </section>}
 
       {tab === 'checklist' && <section className="utility-panel" id="trip-panel">

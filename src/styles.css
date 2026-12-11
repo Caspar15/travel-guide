@@ -147,7 +147,7 @@ input[type=checkbox] { width: 18px; height: 18px; margin: 0; accent-color: var(-
   .hero-image { object-position: center; }
   .hero-content { padding: 18px; }
   .hero-description { font-size: .92rem; }
-  .page-tabs { position: fixed; inset: auto 0 0; background: #fffefa; z-index: 1001; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 0; border-top: 1px solid #d0dcd2; padding: 0 7px env(safe-area-inset-bottom); }
+  .page-tabs { position: fixed; inset: auto 0 0; background: #fffefa; z-index: 1001; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; border: 0; border-top: 1px solid #d0dcd2; padding: 0 7px env(safe-area-inset-bottom); }
   .page-tabs button { min-height: 52px; padding: 12px 2px; border-bottom: 0; border-top: 3px solid transparent; font-size: .85rem; }
   .page-tabs button[aria-current] { border-top-color: var(--green); background: #ecf2e9; }
   .daily { margin-top: 17px; }
