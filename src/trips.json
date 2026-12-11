@@ -1,0 +1,90 @@
+[
+  {
+    "id": "shanghai-2027",
+    "name": "上海",
+    "englishName": "SHANGHAI",
+    "mapCity": "上海",
+    "amapCity": "310000",
+    "dates": "2027.01.19 – 01.24",
+    "duration": "六天五夜",
+    "summary": "從外灘夜景、武康路老洋房，到朱家角水鄉與上海千古情。",
+    "hero": "photos/shanghai.jpg",
+    "days": [
+      {
+        "date": "01/19", "weekday": "二", "short": "外灘夜景", "title": "初見上海",
+        "description": "抵達後沿南京東路慢慢逛，傍晚走到外灘看浦東亮燈。",
+        "transport": "南京東路至外灘以步行為主。",
+        "recommendation": "南京東路可逛百貨，晚餐可在步行街附近安排生煎或上海本幫菜。",
+        "stops": [
+          {"id":"nanjing-east","name":"南京東路步行街","time":"下午","category":"購物","description":"逛南京東路與周邊百貨，依抵達時間調整停留。","point":[31.238484,121.477864]},
+          {"id":"peace-hotel","name":"和平飯店","time":"傍晚","category":"街景","description":"從南京東路走到外灘，沿途看和平飯店的歷史建築外觀。","point":[31.2396,121.4901]},
+          {"id":"bund","name":"外灘夜景","time":"晚上","category":"夜景","description":"沿黃浦江步道看陸家嘴天際線，依當天亮燈情況與天氣安排。","query":"外灘","point":[31.235363,121.487833],"image":"photos/shanghai.jpg"}
+        ]
+      },
+      {
+        "date": "01/20", "weekday": "三", "short": "陸家嘴・豫園", "title": "一江兩岸",
+        "description": "上午看陸家嘴天際線，午後跨江逛豫園、城隍廟，晚上留給燈會。",
+        "transport": "陸家嘴至豫園可搭地鐵 14 號線，豫園區域以步行為主。",
+        "recommendation": "中午可在正大廣場用餐，傍晚到豫園商城找小籠包、糕點與傳統小吃。",
+        "stops": [
+          {"id":"pearl","name":"陸家嘴・東方明珠","time":"上午","category":"地標","description":"從陸家嘴步道看東方明珠。想登塔可另查當天開放時間與票種。","query":"東方明珠廣播電視塔","point":[31.241702,121.495269],"notice":"登塔門票、開放時間待確認。"},
+          {"id":"super-brand","name":"正大廣場","time":"中午","category":"用餐","description":"在陸家嘴用餐或休息，再搭地鐵跨江。","point":[31.2386,121.4945]},
+          {"id":"yuyuan","name":"上海豫園","time":"下午","category":"園林","description":"園林與豫園商城是不同的參觀區域，想入園可先核對開放時段。","point":[31.229697,121.488023],"notice":"園林門票與開放時間待確認。"},
+          {"id":"city-god","name":"城隍廟・豫園商城","time":"傍晚","category":"小吃","description":"在商圈走九曲橋一帶，逛小吃與老字號店鋪。","query":"上海城隍廟","point":[31.227863,121.487992]},
+          {"id":"lanterns","name":"豫園燈會","time":"晚上","category":"燈會","description":"上海市政府公布 1/15 起點燈，這晚先保留給燈會。","query":"豫園商城","point":[31.2288,121.488],"notice":"1/20 當晚票價、入場時段及管制待確認。","source":"https://english.shanghai.gov.cn/en-Latest-WhatsNew/20261208/b549dd863775433ab2bdf7636f0614a6.html"}
+        ]
+      },
+      {
+        "date": "01/21", "weekday": "四", "short": "武康路・新天地", "title": "老洋房與街區",
+        "description": "上午散步看老洋房，下午逛淮海中路，晚上在新天地用餐。",
+        "transport": "武康大樓、武康路與安福路可步行串聯。前往淮海中路可依體力搭車。",
+        "recommendation": "安福路可安排咖啡或午餐，環貿 iapm 適合逛街，新天地留給晚餐。",
+        "stops": [
+          {"id":"wukang-building","name":"武康大樓","time":"上午","category":"建築","description":"從路口觀賞經典轉角外觀，拍照時留意交通。","point":[31.206298,121.433655],"image":"photos/wukang.jpg","imageCredit":"Supanut Arunoprayote · CC BY 4.0","imageSource":"https://commons.wikimedia.org/wiki/File:Wukang_Mansion_20251128.jpg"},
+          {"id":"wukang-road","name":"武康路","time":"上午","category":"散步","description":"沿老洋房街區步行，視體力安排停留。","point":[31.211121,121.436008]},
+          {"id":"anfu","name":"安福路","time":"中午","category":"用餐","description":"沿途逛特色店家、找咖啡或午餐。","point":[31.215987,121.439504]},
+          {"id":"iapm","name":"淮海中路・環貿 iapm","time":"下午","category":"購物","description":"逛淮海中路商圈與環貿 iapm，保留時間給想看的品牌。","query":"上海環貿iapm商場","point":[31.217303,121.453548]},
+          {"id":"xintiandi","name":"上海新天地","time":"晚上","category":"用餐","description":"看石庫門街景，在新天地一帶吃晚餐。","point":[31.222287,121.469957]}
+        ]
+      },
+      {
+        "date": "01/22", "weekday": "五", "short": "朱家角・Outlet", "title": "水鄉與購物",
+        "description": "先到朱家角古鎮逛水鄉，回市區前停青浦百聯奧特萊斯。",
+        "transport": "可從虹橋火車站轉地鐵 17 號線。Outlet 與地鐵站間的接駁可用高德查詢。",
+        "recommendation": "午餐留在古鎮，購物時間集中在下午，回程依提袋與體力決定是否叫車。",
+        "stops": [
+          {"id":"zhujiajiao","name":"朱家角古鎮","time":"上午","category":"古鎮","description":"走水巷與橋邊老街，在古鎮用午餐。遊船或收費場館可依天氣選擇。","point":[31.116264,121.04599],"notice":"特定場館與遊船費用待確認。","image":"photos/zhujiajiao.jpg","imageCredit":"Hugi Asgeirsson · CC BY-SA 4.0","imageSource":"https://commons.wikimedia.org/wiki/File:Canal_in_Zhujiajiao,_Qingpu,_Shanghai,_China.jpg"},
+          {"id":"outlet","name":"青浦百聯奧特萊斯","time":"下午","category":"購物","description":"回程到青浦 Outlet 逛品牌；逛完再回上海市區。","point":[31.158879,121.224252],"notice":"當日營業及品牌活動待確認。"}
+        ]
+      },
+      {
+        "date": "01/23", "weekday": "六", "short": "上海千古情", "title": "上海千古情",
+        "description": "把下午留給世博園區的上海千古情。想玩久一點，早上的七浦路可取消。",
+        "transport": "從七浦路前往世博園區，可依當天狀況查地鐵或直接叫車。",
+        "recommendation": "午晚餐可視園區停留時間安排。若要換裝，預留排隊與拍照時間。",
+        "stops": [
+          {"id":"qipu","name":"七浦路服裝市場","time":"上午","category":"彈性購物","description":"可逛平價服飾。想早點入園就直接跳過。","point":[31.247204,121.477025]},
+          {"id":"show-park","name":"上海千古情・入園換裝","time":"中午至下午","category":"體驗","description":"世博大道 1750 號。入園後先確認換裝、園內活動與主秀動線。","query":"上海千古情景區","point":[31.188469,121.479673],"notice":"開園時間、換裝方案與加購費用待確認。","source":"https://www.songcn.com/park/2"},
+          {"id":"main-show","name":"《上海千古情》大型歌舞秀","time":"下午或傍晚","category":"演出","description":"跟著實際可訂場次調整入園時間，結束後再決定留在園區或回市區用晚餐。","query":"上海千古情景區","notice":"1/23 主秀場次、票價與預約方式待確認。","source":"https://www.songcn.com/show/2"}
+        ]
+      },
+      {
+        "date": "01/24", "weekday": "日", "short": "返回台灣", "title": "返程日",
+        "description": "退房、確認行李，依個別航班安排前往機場。",
+        "transport": "出發前核對機場、航廈與航空公司報到時間，預留交通和出境時間。",
+        "stops": [
+          {"id":"departure","name":"退房與機場報到","time":"依航班安排","category":"返程","description":"檢查充電器、證件與隨身物品，出發前確認當天交通狀況。"}
+        ]
+      }
+    ],
+    "checklist": [
+      {"id":"documents","label":"確認旅行證件與有效期限"},
+      {"id":"booking","label":"保存機票、住宿及保險資料"},
+      {"id":"payment","label":"設定行動支付與備用付款方式"},
+      {"id":"mobile-data","label":"準備網路方案並下載高德地圖"},
+      {"id":"lantern","label":"確認豫園燈會入場與購票方式"},
+      {"id":"show","label":"確認千古情場次、票券與換裝"},
+      {"id":"offline","label":"出發前開啟行程，確認離線可用"}
+    ]
+  }
+]
